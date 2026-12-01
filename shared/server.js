@@ -5,7 +5,7 @@ const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const DATA_FILE = path.join(ROOT, "data", "reports.json");
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 5000);
 const sessions = new Map();
 
 const users = [
@@ -14,7 +14,7 @@ const users = [
   { username: "rqiya", displayName: "Rqiya", role: "employee" },
   { username: "yasmine", displayName: "Yasmine", role: "employee" }
 ];
-const DEMO_PASSWORD = "HPSdemo2026!";
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD;
 
 function readReports() {
   try { return JSON.parse(fs.readFileSync(DATA_FILE, "utf8")); }
@@ -65,7 +65,18 @@ function serveStatic(req, res, pathname) {
   else { res.writeHead(404); return res.end("Not found"); }
 
   target = path.normalize(target);
-  if (!target.startsWith(ROOT)) { res.writeHead(403); return res.end("Forbidden"); }
+  if (target === path.join(ROOT, "shared", "server.js")) {
+  res.writeHead(403);
+  return res.end("Forbidden");
+}
+  const publicFolders = ["shared", "employee-reporting", "cyber-predict"];
+
+if (!publicFolders.some(folder =>
+  target.startsWith(path.join(ROOT, folder) + path.sep)
+)) {
+  res.writeHead(403);
+  return res.end("Forbidden");
+}
   fs.readFile(target, (err, data) => {
     if (err) { res.writeHead(404); return res.end("Not found"); }
     const ext = path.extname(target);
@@ -83,7 +94,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && pathname === "/api/login") {
       const body = await bodyJson(req);
       const user = users.find(u => u.username === safeText(body.username, 60).toLowerCase());
-      if (!user || body.password !== DEMO_PASSWORD) return send(res, 401, { error: "Incorrect username or password." });
+      if (!DEMO_PASSWORD || !user || body.password !== DEMO_PASSWORD) return send(res, 401, { error: "Incorrect username or password." });
       const token = crypto.randomBytes(32).toString("hex");
       sessions.set(token, user);
       const redirect = user.role === "employee" ? "/employee-reporting/index.html" : "/cyber-predict/index.html";
@@ -137,7 +148,9 @@ const server = http.createServer(async (req, res) => {
       writeReports(reports);
       return send(res, 200, report);
     }
-    if (req.method === "GET") return serveStatic(req, res, pathname);
+    if (req.method === "GET" || req.method === "HEAD") {
+  return serveStatic(req, res, pathname);
+}
     return send(res, 404, { error:"Endpoint not found." });
   } catch (err) {
     return send(res, 500, { error: err.message || "Server error." });
