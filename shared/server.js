@@ -143,4 +143,6 @@ const server = http.createServer(async (req, res) => {
     return send(res, 500, { error: err.message || "Server error." });
   }
 });
-server.listen(PORT, () => console.log(`HPS Cybersecurity Suite running at http://localhost:${PORT}`));
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`HPS Cybersecurity Suite running on port ${PORT}`);
+});
