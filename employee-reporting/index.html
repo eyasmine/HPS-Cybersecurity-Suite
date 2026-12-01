@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CyberSecurityHub | Employee Portal</title><link rel="stylesheet" href="/employee-reporting/employee.css"></head>
+<body>
+<header class="topbar"><a class="logo" href="#">HPS <span>CyberSecurityHub</span></a><div class="user-area"><span id="user-name">Employee</span><button id="logout" class="logout">Sign out</button></div></header>
+<main class="layout">
+  <section class="welcome"><div><p class="eyebrow">EMPLOYEE SECURITY PORTAL</p><h1>See something unusual?<br><span>Say something.</span></h1><p>Report suspicious activity early. Your report will be routed to the cybersecurity team for review.</p></div><div class="shield">⌑</div></section>
+  <div class="content-grid">
+    <section class="card form-card"><div class="section-heading"><div><p class="eyebrow">REPORT AN EVENT</p><h2>Submit a security report</h2></div><span class="step">01 / REPORT</span></div>
+      <form id="report-form">
+        <label for="title">Short title</label><input id="title" maxlength="120" placeholder="e.g. Suspicious email received" required>
+        <div class="two-col"><div><label for="category">Incident category</label><select id="category" required><option value="">Choose a category</option><option>Phishing / suspicious email</option><option>Malware / suspicious file</option><option>Unusual account activity</option><option>Lost or stolen device</option><option>Physical security</option><option>Other</option></select></div><div><label for="severity">Perceived urgency</label><select id="severity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div></div>
+        <label for="description">What happened?</label><textarea id="description" rows="5" maxlength="3000" placeholder="Describe what you noticed, when it happened, and any steps already taken. Do not include passwords or payment-card data." required></textarea>
+        <p class="privacy-note">Do not include passwords, authentication codes, customer data, or payment-card information.</p>
+        <p id="form-message" class="form-message" role="status"></p><button class="submit" type="submit">Submit report <span>→</span></button>
+      </form>
+    </section>
+    <aside class="side-column"><section class="card help-card"><p class="eyebrow">QUICK GUIDANCE</p><h2>Not sure what to do?</h2><p>Do not click suspicious links or open unexpected attachments. Preserve the message and report it here.</p><button id="chat-toggle" class="outline-button">Ask the security assistant</button></section>
+      <section class="card reports-card"><div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>My reports</h2></div><button id="refresh" class="refresh">↻</button></div><div id="my-reports" class="report-list"><p class="empty">Loading reports…</p></div></section></aside>
+  </div>
+</main>
+<aside id="chat-panel" class="chat-panel hidden"><div class="chat-head"><div><strong>Security Assistant</strong><small>General guidance · Demo assistant</small></div><button id="chat-close" aria-label="Close">×</button></div><div id="chat-messages" class="chat-messages"><div class="bubble bot">Hello. I can share general guidance about suspicious emails, malware, unusual account activity, and reporting. I cannot inspect HPS systems or take security actions.</div></div><form id="chat-form" class="chat-input"><input id="chat-text" placeholder="Ask a cybersecurity question…" autocomplete="off"><button>Send</button></form></aside>
+<script src="/employee-reporting/employee.js"></script></body></html>

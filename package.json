@@ -1,0 +1,10 @@
+{
+  "name": "hps-cybersecurity-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reconstructed HPS cybersecurity capstone prototype with employee reporting and CyberPredict.",
+  "scripts": {
+    "start": "node shared/server.js"
+  },
+  "engines": { "node": ">=18" }
+}
